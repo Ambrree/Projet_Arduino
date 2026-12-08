@@ -2,7 +2,10 @@
 
 #include <stdint.h>
 
-static const uint8_t kGatewayMacAddress[6] = {0x90,0xDA,0x72,0x53,0x5D,0x08}; // Adresse de la passerelle (écriture hexadécimale)
-constexpr uint8_t kWifiChannel = 1; // Canal wifi de la passerelle
+/// Adresse MAC de la passerelle du TP, recopiée depuis la sortie « Output » de l'IHM (écriture hexadécimale)
+static const uint8_t kGatewayMacAddress[6] = {0x90,0xDA,0x72,0x53,0x5D,0x08};
+/// Canal Wi-Fi de la passerelle, affiché à côté de son adresse
+constexpr uint8_t kWifiChannel = 1;
 
-#define DEVICE_NAME "sensor_c" // modifiez cette valeur avec le nom de votre capteur (sensor_<groupe>), ex : "sensor_a"
+/// Nom du capteur : sensor_<lettre du groupe>, en minuscules, unique dans la classe
+#define DEVICE_NAME "sensor_c"

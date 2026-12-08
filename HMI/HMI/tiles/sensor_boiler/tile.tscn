@@ -11,20 +11,11 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lbf3d"]
 content_margin_bottom = 1.0
 
-[sub_resource type="Theme" id="Theme_aaigq"]
-Button/colors/font_color = Color(0.12662947, 0.9944753, 1, 1)
-Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
-Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
-Button/colors/font_hover_color = Color(0, 0.11083345, 0.95, 1)
-Button/colors/font_hover_pressed_color = Color(0.75166684, 0.270484, 0.9094847, 1)
-Button/colors/font_outline_color = Color(0, 0, 0, 1)
-Button/colors/font_pressed_color = Color(0.98227865, 0, 0.35090184, 1)
-Button/colors/icon_hover_color = Color(0.9333334, 0, 1, 1)
-Button/colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
-Button/colors/icon_normal_color = Color(0.7707011, 0.44513947, 0.0099853985, 1)
-Button/colors/icon_pressed_color = Color(0, 0.6342563, 0.46496403, 1)
+[sub_resource type="Theme" id="Theme_values"]
+default_font = ExtResource("7_f7tlc")
+default_font_size = 15
 
-[node name="TileSensorDemo" type="Panel" unique_id=304170558]
+[node name="TileSensorC" type="Panel" unique_id=304170558]
 custom_minimum_size = Vector2(336, 336)
 custom_maximum_size = Vector2(336, 336)
 offset_right = 360.0
@@ -51,7 +42,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("5_bq384")
 theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("StyleBoxEmpty_lbf3d")
-text = "SENSOR BOILER"
+text = "SENSOR C"
 vertical_alignment = 1
 visible_characters_behavior = 1
 
@@ -94,33 +85,89 @@ theme_override_font_sizes/font_size = 20
 text = "node_id: ∅"
 vertical_alignment = 2
 
-[node name="CounterLabel" type="Label" parent="." unique_id=523248084]
-unique_name_in_owner = true
+[node name="Values" type="VBoxContainer" parent="." unique_id=1730215804]
 layout_mode = 0
 offset_left = 16.0
-offset_top = 88.0
-offset_right = 160.0
-offset_bottom = 120.0
-text = "Counter: ..."
-vertical_alignment = 2
+offset_top = 96.0
+offset_right = 320.0
+offset_bottom = 324.0
+theme = SubResource("Theme_values")
+theme_override_constants/separation = 6
 
-[node name="ResetButton" type="Button" parent="." unique_id=1051990284]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 192.0
-offset_top = 88.0
-offset_right = 256.0
-offset_bottom = 120.0
-tooltip_text = "reset button"
-theme = SubResource("Theme_aaigq")
-icon_alignment = 1
+[node name="CounterRow" type="HBoxContainer" parent="Values" unique_id=1093388415]
+layout_mode = 2
 
-[node name="AnalogLabel" type="Label" parent="." unique_id=2102569861]
+[node name="CounterLabel" type="Label" parent="Values/CounterRow" unique_id=523248084]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 16.0
-offset_top = 128.0
-offset_right = 114.0
-offset_bottom = 151.0
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Compteur : --"
+vertical_alignment = 1
+
+[node name="ResetButton" type="Button" parent="Values/CounterRow" unique_id=1051990284]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Remet le compteur à zéro"
+text = "Reset"
+
+[node name="VoltageLabel" type="Label" parent="Values" unique_id=2102569861]
+unique_name_in_owner = true
+layout_mode = 2
 text = "Tension : -- V"
-vertical_alignment = 2
+vertical_alignment = 1
+
+[node name="TemperatureLabel" type="Label" parent="Values" unique_id=1418829402]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Température : -- °C"
+vertical_alignment = 1
+
+[node name="HumidityLabel" type="Label" parent="Values" unique_id=887219376]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Humidité : -- %"
+vertical_alignment = 1
+
+[node name="LedStateRow" type="HBoxContainer" parent="Values" unique_id=1977035120]
+layout_mode = 2
+
+[node name="LedStateLabel" type="Label" parent="Values/LedStateRow" unique_id=640118263]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "LED : --"
+vertical_alignment = 1
+
+[node name="LedOnButton" type="Button" parent="Values/LedStateRow" unique_id=1284471660]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Allume la LED"
+text = "On"
+
+[node name="LedOffButton" type="Button" parent="Values/LedStateRow" unique_id=356601729]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Éteint la LED"
+text = "Off"
+
+[node name="LedColorRow" type="HBoxContainer" parent="Values" unique_id=1519908533]
+layout_mode = 2
+
+[node name="LedColorLabel" type="Label" parent="Values/LedColorRow" unique_id=2009374120]
+layout_mode = 2
+text = "Couleur :"
+vertical_alignment = 1
+
+[node name="LedColorRect" type="ColorRect" parent="Values/LedColorRow" unique_id=1166382931]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+color = Color(0.3, 0.3, 0.3, 1)
+
+[node name="RandomColorButton" type="Button" parent="Values/LedColorRow" unique_id=1873620051]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Demande au capteur une couleur tirée au hasard"
+text = "Aléatoire"
